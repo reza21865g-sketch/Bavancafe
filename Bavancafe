@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی کافه باوان</title>
+    <style>
+        :root { --primary: #d9b76e; --bg: #0b2d26; --text: #ffffff; --card: rgba(255,255,255,0.05); }
+        body { margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 100px; }
+        .header { text-align: center; padding: 40px 20px; animation: fadeIn 1s; }
+        .menu-container { width: 90%; max-width: 600px; margin: auto; }
+        .category-title { color: var(--primary); margin: 30px 0 15px; font-size: 1.5rem; border-bottom: 2px solid var(--primary); display: inline-block; }
+        .item-card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; transition: transform 0.3s; }
+        .item-card:hover { transform: scale(1.02); }
+        .add-btn { background: var(--primary); border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .cart-bar { position: fixed; bottom: 0; width: 100%; background: #1a4d42; padding: 15px; text-align: center; box-shadow: 0 -5px 15px rgba(0,0,0,0.3); z-index: 100; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>کافه باوان</h1>
+    <p>شازند، روبروی دانشگاه پیام نور</p>
+</div>
+
+<div class="menu-container" id="menu">
+    <!-- نمونه دسته‌بندی -->
+    <h2 class="category-title">قهوه‌های گرم</h2>
+    <div class="item-card" data-name="اسپرسو" data-price="45000">
+        <div><strong>اسپرسو</strong><br><small>45,000 تومان</small></div>
+        <button class="add-btn" onclick="addToCart('اسپرسو', 45000)">افزودن</button>
+    </div>
+    <div class="item-card" data-name="لته" data-price="65000">
+        <div><strong>لته</strong><br><small>65,000 تومان</small></div>
+        <button class="add-btn" onclick="addToCart('لته', 65000)">افزودن</button>
+    </div>
+</div>
+
+<div class="cart-bar" id="cart-bar" style="display:none;">
+    <span id="cart-text"></span>
+    <button class="add-btn" onclick="checkout()">تکمیل سفارش (واتساپ)</button>
+</div>
+
+<script>
+    let cart = [];
+    function addToCart(name, price) {
+        cart.push({name, price});
+        document.getElementById('cart-bar').style.display = 'block';
+        document.getElementById('cart-text').innerText = `${cart.length} آیتم انتخاب شد`;
+    }
+
+    function checkout() {
+        let text = "سلام، سفارش من از کافه باوان:%0A";
+        let total = 0;
+        cart.forEach(item => {
+            text += `- ${item.name}: ${item.price} تومان%0A`;
+            total += item.price;
+        });
+        text += `%0Aجمع کل: ${total} تومان`;
+        // شماره واتساپ خود را جایگزین کنید (با 98)
+        window.open(`https://wa.me/989123456789?text=${text}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
